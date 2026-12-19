@@ -22,8 +22,10 @@ The part most people skip: **the evaluation is the project.** A RAG demo takes a
 | Load | `pymupdf` for PDF, BeautifulSoup for HTML, plain read for Markdown | `unstructured`, `docling` |
 | Embed | `sentence-transformers` with `BAAI/bge-small-en-v1.5` (runs fine on a Mac) | `bge-base`, `e5`, Voyage or other embedding APIs |
 | Index | Plain NumPy first, then FAISS or Chroma | pgvector, Qdrant, LanceDB |
-| Answer | Claude via the `anthropic` SDK (`claude-opus-5-5`) | Your own vLLM endpoint from Task 3 |
-| Judge | Claude (`claude-haiku-5-5` is enough for most grading) | Ragas, for comparison later |
+| Answer | Claude via the `anthropic` SDK: `claude-haiku-5-5` while developing, `claude-opus-5-5` for the final comparison. Read the model from `ANSWER_MODEL` in `.env` | Your own vLLM endpoint from Task 3 |
+| Judge | `claude-haiku-5-5` with `output_config={"effort": "low"}`. Read from `JUDGE_MODEL` | Ragas, for comparison later |
+
+Costs: see "Keeping API costs down" in the roadmap. On Haiku 5.5 a full eval run costs well under a dollar.
 
 ## Pick a corpus
 
@@ -90,10 +92,12 @@ rag-eval-lab/
 - [ ] **Retrieval metrics** (no LLM needed): hit rate@k (is the source chunk in the top k?) and MRR
 - [ ] **Answer metrics** with an LLM judge: correctness against the reference, faithfulness (every claim is supported by the hits), citation accuracy, correct refusal on unanswerable questions
 - [ ] **Check the judge:** grade 20 answers yourself, compare with the judge, report the agreement rate
-- [ ] Latency (p50, p95) and cost per question
-- [ ] `make eval CONFIG=configs/baseline.yaml` writes one results file to `results/`
+- [ ] Latency (p50, p95) and cost per question, from `response.usage`
+- [ ] `make eval CONFIG=configs/baseline.yaml` writes one results file to `results/`, including which answer and judge models were used
+- [ ] Do all tuning on Haiku 5.5. Then run your best configuration once more with `ANSWER_MODEL=claude-opus-5-5`: is the quality gain worth roughly 40× the cost?
+- [ ] Send full eval runs through the Message Batches API (half price)
 
-**Done when:** you have a table comparing at least four configurations (chunk size, k, embedding model, hybrid on/off, reranker on/off) and you can explain why the best one wins.
+**Done when:** you have a table comparing at least four configurations (chunk size, k, embedding model, hybrid on/off, reranker on/off) plus a Haiku vs Opus row, and you can explain why the best one wins.
 
 ## Stretch goals
 

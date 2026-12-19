@@ -20,11 +20,12 @@ make eval CONFIG=configs/baseline.yaml
 ## Results
 <!-- Golden set: N questions (M unanswerable). Judge agreement with human grading: X%. -->
 
-| Config | Hit rate@5 | MRR | Correctness | Faithfulness | Refusal accuracy | p95 latency | $/question |
-|---|---|---|---|---|---|---|---|
-| baseline | | | | | | | |
-| hybrid | | | | | | | |
-| hybrid + rerank | | | | | | | |
+| Config | Answer model | Hit rate@5 | MRR | Correctness | Faithfulness | Refusal accuracy | p95 latency | $/question |
+|---|---|---|---|---|---|---|---|---|
+| baseline | Haiku 5.5 | | | | | | | |
+| hybrid | Haiku 5.5 | | | | | | | |
+| hybrid + rerank | Haiku 5.5 | | | | | | | |
+| hybrid + rerank | Opus 5.5 | | | | | | | |
 
 ## Failure analysis
 <!-- Three questions it got wrong and why. -->
